@@ -9,3 +9,14 @@ rex.bind("ctrl+s>shift+j", "session.next")
 rex.bind("shift+cmd+w", "client.tab.close")
 rex.bind("alt+cmd+left", "client.tab.previous")
 rex.bind("alt+cmd+right", "client.tab.next")
+
+-- Program Resume Protocol
+-- Pi
+local function trust_pi(name, ...)
+	rex.set("resume.trust.pi_" .. name, { command = { "pi", ... } })
+end
+
+local id = rex.match.uuid
+trust_pi("plain", "--session", id)
+trust_pi("readonly", "--session", id, "-t", "read,grep,find,ls")
+trust_pi("readonly_noext", "--session", id, "-t", "read,grep,find,ls", "--no-extensions")
